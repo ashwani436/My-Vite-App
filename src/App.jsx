@@ -7,7 +7,7 @@
 // import Form from "./components/Form";
 // import withLoading from "./components/Higherorder/withAuth";
 // import DisplayData from "./components/Higherorder/Dashboard";
-import React, { useEffect, Suspense, lazy } from 'react';
+import { useEffect, Suspense, lazy } from 'react';
 import { Route, Routes, Navigate, useNavigate, useLocation } from 'react-router-dom';
 // import withAuth from "./components/Higherorder/withAuth";
 import Dashboard from "./components/Higherorder/Dashboard";
@@ -16,7 +16,8 @@ import Login from './components/Login/Login.jsx'; // new login component
 import Header from './components/Header';
 import Home from './components/Home';
 import UserProfile from './components/ContextApi/UserProfile';
-const Products = lazy(() => import('./components/Virtualization/Products.tsx'));
+
+const Products = lazy(() => import('./components/Virtualization/Products.tsx'));  // Dynamic import for code splitting and lazy loading
 // import Todo from "./components/TodoApp/Todo";
 // import axiosClient from "./components/Interceptors/interceptor";
 

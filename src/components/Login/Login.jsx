@@ -17,7 +17,7 @@ const Login = () => {
       // store in localStorage (production apps often use httpOnly cookies or secure storage)
       localStorage.setItem('token', token);
       // redirect to protected home (dashboard is still available via header)
-      navigate('/home');
+      navigate('/products');
     } else {
       setError('Invalid email or password');
     }
@@ -32,6 +32,7 @@ const Login = () => {
           <label htmlFor="email">Email:</label>
           <input
             id="email"
+            name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -43,6 +44,7 @@ const Login = () => {
           <label htmlFor="password">Password:</label>
           <input
             id="password"
+            name="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

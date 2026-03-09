@@ -4,9 +4,11 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
+import EventListenerDemo from './EventListenerDemo';
+
 function DebounceAndThrottling() {
   const [searchTerm, setSearchTerm] = useState('');
-  
+
   // Refs persist across re-renders without causing re-renders
   const debounceTimer = useRef(null);
   const lastCallTime = useRef(0);
@@ -43,6 +45,7 @@ function DebounceAndThrottling() {
   // Goal: Execute at REGULAR INTERVALS, ignore extra calls
   
   const handleThrottle = () => {
+    
     const now = Date.now();
     const timeSinceLastCall = now - lastCallTime.current;  // e.g. 0-0 = 0 ms on first call, then 100ms, 500ms, etc on subsequent calls
 
@@ -54,7 +57,7 @@ function DebounceAndThrottling() {
     // All other scroll events within 1 second are ignored
   };
 
-  // Attach scroll listener on mount, cleanup on unmount
+  // Attach scroll listener on mount, cleanup on unmount   
   useEffect(() => {
     window.addEventListener('scroll', handleThrottle);
     return () => window.removeEventListener('scroll', handleThrottle);
@@ -72,10 +75,12 @@ function DebounceAndThrottling() {
         onChange={handleInputChange}
       />
 
+
       {/* THROTTLE DEMO */}
       <h2 style={{ marginTop: '2rem' }}>⏱ Throttle (Scroll)</h2>
       <p>Scroll fast - logged maximum once per second</p>
       <div style={{ height: '2000px', background: '#f0f0f0' }} />
+   
     </div>
   );
 }
