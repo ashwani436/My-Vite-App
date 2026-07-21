@@ -75,7 +75,10 @@ const LoadingSkeleton: React.FC = () => (
 );
 
 const VirtualList: React.FC = () => {
+
   const API_URL = 'https://jsonplaceholder.typicode.com/users';
+
+  // Fetch users from API (custom hook)
   const { data: users, loading, error } = useFetch(API_URL);
 
   // Expand dataset to 10,000 rows (memoized to prevent recalculation)

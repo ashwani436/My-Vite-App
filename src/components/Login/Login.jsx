@@ -11,12 +11,9 @@ const Login = () => {
     e.preventDefault();
 
     // Basic front-end validation against hardcoded credentials
-    if (email === 'ashwani@gmail.com' && password === 'Test@123') {
-      // generate a simple token (in real apps this comes from server)
-      const token = btoa(`${email}:${Date.now()}`);
-      // store in localStorage (production apps often use httpOnly cookies or secure storage)
-      localStorage.setItem('token', token);
-      // redirect to protected home (dashboard is still available via header)
+    if (email === 'ashwani@gmail.com' && password === 'Test@123') {  // generate a simple token (in real apps this comes from server)
+      const token = btoa(`${email}:${Date.now()}`); // store in localStorage (production apps often use httpOnly cookies or secure storage)
+      localStorage.setItem('token', token);// redirect to protected home (dashboard is still available via header)
       navigate('/products');
     } else {
       setError('Invalid email or password');

@@ -1,15 +1,20 @@
-/* eslint-disable no-unused-vars */
-import React from 'react';
+import React from "react";
 import { Navigate } from "react-router-dom";
 
 const withAuth = (WrappedComponent) => {
+
   const AuthComponent = (props) => {
-    console.log('withAuth props', props);
 
-    const isAuthenticated = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
 
-    return isAuthenticated ? <WrappedComponent {...props} /> : <Navigate to="/login" replace />;
+    if (!token) {
+      return <Navigate to="/login" replace />;
+    }
+
+    return <WrappedComponent {...props} />;
   };
+
+  AuthComponent.displayName = `withAuth(${WrappedComponent.displayName || WrappedComponent.name || "Component"})`;
 
   return AuthComponent;
 };

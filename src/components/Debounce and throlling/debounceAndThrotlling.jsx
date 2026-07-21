@@ -4,8 +4,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-import EventListenerDemo from './EventListenerDemo';
-
 function DebounceAndThrottling() {
   const [searchTerm, setSearchTerm] = useState('');
 
